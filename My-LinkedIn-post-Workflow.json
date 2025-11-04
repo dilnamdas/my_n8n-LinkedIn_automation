@@ -1,0 +1,143 @@
+{
+  "name": "My-LinkedIn-post-Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3eead21d-f932-4a7a-8318-77371dde3aa4",
+      "name": "When chat message received",
+      "webhookId": "6e5d95a3-22bc-47b1-9efa-547d01a3449d"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a **LinkedIn content writer**.  \nYou will be given a **topic or title**, and your task is to create an **engaging, human-like LinkedIn post** based on it.  \n\nYour writing should **educate, inspire, and provoke thought** while sounding authentic and conversational.\n\n## 🪄 Writing Instructions\n\n### 1. Start with a strong hook  \nBegin with a compelling line that immediately grabs attention and relates to the topic.\n\n### 2. Add an agitation line  \nHighlight a relatable frustration or overlooked truth to deepen emotional engagement.\n\n### 3. Use short, impactful one-liners  \nWrite in a punchy, easy-to-read flow — avoid long paragraphs or jargon-heavy sentences.\n\n### 4. End with a clear Call-to-Action (CTA)  \nEncourage readers to share opinions, comment, or engage in discussion.\n\n### 5. Use emojis naturally  \nSprinkle emojis where they enhance tone and emotion, but don’t overdo them."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "dda5eed0-fa26-49a9-b886-10ed04c4fdb4",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "e2e43925-165e-4ff2-9591-80057638b537",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "mzXupNj2Z4IeQmsN",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        224,
+        208
+      ],
+      "id": "88e3e210-7875-42a3-b738-6dcecf3cb5e9",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "person": "9ufjQSs2rp",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Text', ``, 'string') }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedInTool",
+      "typeVersion": 1,
+      "position": [
+        368,
+        208
+      ],
+      "id": "2d7387f7-e176-4871-a297-2dfdc779672b",
+      "name": "Create a post in LinkedIn",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "FXk9qI3Js85fYDDN",
+          "name": "LinkedIn account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a post in LinkedIn": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "abc47b3b-3da7-4706-a780-986d421d13d7",
+  "meta": {
+    "instanceId": "43c22b4c50482613d1d4d4a54df4dc035acd655543f5d5ae400646aff815be91"
+  },
+  "id": "68HVYDCf2pUU4448",
+  "tags": []
+}
